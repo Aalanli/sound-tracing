@@ -1,0 +1,31 @@
+[package]
+name = "sound-tracing"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+csv = "1.4.0"
+hound = "3.5.1"
+midly = "0.5.3"
+rand = "0.10.4"
+rand_chacha = "0.10.0"
+rayon = "1.12.0"
+realfft = "3.5.1"
+rustfft = "6.4.1"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+toml = "1.2.3"
+
+[dev-dependencies]
+approx = "0.5.1"
+tempfile = "3.27.0"
+
+# The physics tests step simulations for seconds of sound; unoptimized they
+# take minutes. Debug assertions and overflow checks stay on.
+[profile.dev]
+opt-level = 2
+
+[profile.dev.package."*"]
+opt-level = 3

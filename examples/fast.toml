@@ -1,0 +1,18 @@
+# A cheaper piano for quick renders and evaluation runs, about four times
+# faster than the defaults when the pedal is down.
+#
+#   st-render -c examples/fast.toml piece.mid -o piece.wav
+#   st-eval -s examples/fast.toml
+
+[piano.strings]
+# One polarization per string: halves the string cost, loses part of the
+# two-stage decay.
+horizontal_polarization = false
+max_frequency_hz = 8000.0
+
+[piano.soundboard]
+max_frequency_hz = 8000.0
+
+[solver]
+# Simulate at the output rate. The hammer contact is resolved less finely.
+oversampling = 1

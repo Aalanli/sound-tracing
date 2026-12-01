@@ -1,0 +1,47 @@
+# Settings of an evaluation run:
+#
+#   st-eval --config examples/eval.toml --synth-config piano.toml
+#
+# Every key is optional; the values below are the defaults unless a comment
+# says otherwise. `st-eval --print-default-config` prints all of them,
+# including the settings of the individual metrics under [metrics.*].
+
+[dataset]
+# The MAESTRO directory (holding maestro-v3.0.0.csv), or any directory tree
+# in which each .mid/.midi file has a .wav of the same name beside it.
+root = "data/maestro-v3.0.0"
+layout = "auto"              # auto | maestro | pairs
+splits = []                  # e.g. ["validation", "test"]; MAESTRO only
+contains = []                # substrings of path, composer or title, e.g. ["Chopin", "2015/"]
+order = "shortest_first"     # as_listed | name | shortest_first | longest_first | shuffled
+seed = 0                     # for order = "shuffled"
+max_items = 8                # 0: every pair that has audio
+
+[excerpt]
+start_s = 0.0
+duration_s = 30.0 # 0: to the end of the recording
+pre_roll_s = 5.0  # rendered before start_s and cut off again
+
+[analysis]
+sample_rate = 44100
+search_window_s = 0.25 # largest time offset removed; 0: no time alignment
+match_gain = true
+jobs = 0               # pairs evaluated at once; 0: all cores, 1: undisturbed render times
+
+[baselines]
+silence = true
+additive = true
+
+[baselines.additive_settings]
+partials = 16
+rolloff_db_per_octave = 6.0
+decay_db_per_s = 6.0
+
+[metrics.notes]
+guard_cents = 25.0 # how close another note's partial may come
+min_snr_db = 15.0  # how far a partial has to stand above the noise
+max_partials = 30
+
+[output]
+dir = "eval-out"  # report.json, report.md and audio/
+save_audio = true # also write the aligned excerpts as WAV
